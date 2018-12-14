@@ -14,9 +14,7 @@ id2_data contains the node2 data that will get returned when querying for node1.
 
 For example, edge (POEM_182282, AUTHOR_65265) will have id2_data: {"name": "李清照"}. So that by querying with partition key "POEM_182282", it returns poem content from node (POEM_182282, AUTHOR_65265) as well as author's name from edge (POEM_182282, AUTHOR_65265).
 
-id1_data: vise-visa it holds the node1 data that will be returned when querying node2. For reverse edge, it need to be queried through global index. For example, when querying an author node, we also want to know a list of poem names that author write. In this case, query global index with id2.
-
-Populate id1_data and id2_data:
+Populate id2_data:
 
 Edge data essentially all comes from node. Use Dynamodb Streams to keep them consistent. Whenever node get updated, extract necessary field to update edge data.
 
